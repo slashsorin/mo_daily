@@ -1,0 +1,535 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Warm, calming color palette */
+    --color-primary: #ff8a65;          /* Soft coral orange */
+    --color-primary-light: #ffab91;    /* Lighter coral */
+    --color-primary-dark: #ff7043;     /* Deeper coral */
+    
+    --color-secondary: #81c784;        /* Soft sage green */
+    --color-secondary-light: #a5d6a7;  /* Lighter sage */
+    --color-secondary-dark: #66bb6a;   /* Deeper sage */
+    
+    --color-accent: #ffcc80;           /* Warm peach */
+    --color-accent-light: #ffe0b2;     /* Light peach */
+    
+    --color-neutral-50: #fefefe;       /* Pure white */
+    --color-neutral-100: #f8f9fa;      /* Off white */
+    --color-neutral-200: #e9ecef;      /* Light gray */
+    --color-neutral-300: #dee2e6;      /* Medium light gray */
+    --color-neutral-600: #6c757d;      /* Medium gray */
+    --color-neutral-800: #495057;      /* Dark gray */
+    --color-neutral-900: #212529;      /* Almost black */
+    
+    /* Typography */
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Playfair Display', Georgia, serif;
+    
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    --spacing-2xl: 4rem;
+    
+    /* Border radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 8px 25px rgba(0, 0, 0, 0.15);
+    
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+}
+
+/* Base typography */
+body {
+    font-family: var(--font-primary);
+    line-height: 1.6;
+    color: var(--color-neutral-800);
+    background: linear-gradient(135deg, var(--color-neutral-50) 0%, var(--color-neutral-100) 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Utility classes */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: white;
+    text-align: center;
+    padding: var(--spacing-xl) 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    pointer-events: none;
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.tagline {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    opacity: 0.95;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    position: relative;
+}
+
+/* Main content */
+.main {
+    position: relative;
+}
+
+/* Quote section */
+.quote-section {
+    padding: var(--spacing-2xl) 0;
+    position: relative;
+}
+
+.quote-card {
+    background: white;
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 800px;
+    height: 400px;
+    margin: 0 auto;
+    position: relative;
+    border: 1px solid var(--color-neutral-200);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.date-display {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.date-text {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-light) 100%);
+    color: var(--color-neutral-800);
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    font-size: 0.875rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.quote {
+    text-align: center;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--spacing-md) 0;
+}
+
+.quote-text {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 3vw, 1.875rem);
+    line-height: 1.4;
+    color: var(--color-neutral-900);
+    margin-bottom: var(--spacing-md);
+    font-weight: 400;
+    position: relative;
+    max-width: 100%;
+    word-wrap: break-word;
+    hyphens: auto;
+}
+
+.quote-text::before {
+    content: '"';
+    font-size: 1.5em;
+    color: var(--color-primary);
+    position: absolute;
+    left: -0.3em;
+    top: -0.1em;
+    opacity: 0.7;
+}
+
+.quote-text::after {
+    content: '"';
+    font-size: 1.5em;
+    color: var(--color-primary);
+    position: absolute;
+    right: -0.3em;
+    bottom: -0.1em;
+    opacity: 0.7;
+}
+
+.quote-author {
+    font-family: var(--font-primary);
+    font-size: 1.125rem;
+    color: var(--color-neutral-600);
+    font-weight: 500;
+    font-style: normal;
+}
+
+.quote-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font-primary);
+    font-weight: 500;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    text-decoration: none;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+}
+
+.btn-secondary {
+    background: var(--color-neutral-100);
+    color: var(--color-neutral-700);
+    border: 1px solid var(--color-neutral-300);
+}
+
+.btn-secondary:hover {
+    background: var(--color-neutral-200);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-icon {
+    font-size: 1rem;
+}
+
+.btn:disabled,
+.btn.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.btn:disabled:hover,
+.btn.disabled:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Subscription section */
+.subscription-section {
+    background: linear-gradient(135deg, var(--color-secondary-light) 0%, var(--color-secondary) 100%);
+    padding: var(--spacing-2xl) 0;
+    position: relative;
+}
+
+.subscription-card {
+    background: white;
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--color-neutral-200);
+}
+
+.subscription-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    color: var(--color-neutral-900);
+    margin-bottom: var(--spacing-md);
+    font-weight: 500;
+}
+
+.subscription-description {
+    font-size: 1.125rem;
+    color: var(--color-neutral-600);
+    margin-bottom: var(--spacing-lg);
+    line-height: 1.6;
+}
+
+.subscription-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.form-group {
+    text-align: left;
+}
+
+.form-group input {
+    width: 100%;
+    padding: var(--spacing-md);
+    border: 2px solid var(--color-neutral-300);
+    border-radius: var(--radius-md);
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    transition: border-color var(--transition-fast);
+    background: white;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(255, 138, 101, 0.1);
+}
+
+.form-help {
+    display: block;
+    margin-top: var(--spacing-xs);
+    font-size: 0.875rem;
+    color: var(--color-neutral-600);
+    text-align: center;
+}
+
+.subscription-success {
+    background: var(--color-accent-light);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    margin-top: var(--spacing-md);
+}
+
+.subscription-success h3 {
+    color: var(--color-neutral-900);
+    margin-bottom: var(--spacing-sm);
+    font-family: var(--font-display);
+}
+
+/* Features section */
+.features-section {
+    padding: var(--spacing-2xl) 0;
+    background: white;
+}
+
+.features-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    text-align: center;
+    color: var(--color-neutral-900);
+    margin-bottom: var(--spacing-xl);
+    font-weight: 500;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-xl);
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    text-align: center;
+    padding: var(--spacing-lg);
+    background: var(--color-neutral-50);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-neutral-200);
+    transition: transform var(--transition-normal);
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-md);
+    display: block;
+}
+
+.feature-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--color-neutral-900);
+    margin-bottom: var(--spacing-sm);
+    font-weight: 500;
+}
+
+.feature-card p {
+    color: var(--color-neutral-600);
+    line-height: 1.6;
+}
+
+/* Footer */
+.footer {
+    background: var(--color-neutral-900);
+    color: var(--color-neutral-300);
+    text-align: center;
+    padding: var(--spacing-xl) 0;
+}
+
+.footer-text {
+    font-size: 1rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.footer-copyright {
+    font-size: 0.875rem;
+    opacity: 0.8;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 var(--spacing-sm);
+    }
+    
+    .quote-card {
+        padding: var(--spacing-lg);
+        width: 100%;
+        max-width: 600px;
+        height: 350px;
+    }
+    
+    .subscription-card {
+        padding: var(--spacing-lg);
+    }
+    
+    .features-grid {
+        gap: var(--spacing-lg);
+    }
+    
+    .quote-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .subscription-form {
+        gap: var(--spacing-sm);
+    }
+}
+
+@media (max-width: 480px) {
+    .quote-card {
+        width: 100%;
+        max-width: 400px;
+        height: 320px;
+        padding: var(--spacing-md);
+    }
+    
+    .quote-text {
+        font-size: clamp(1.1rem, 4vw, 1.5rem);
+    }
+    
+    .quote-text::before,
+    .quote-text::after {
+        display: none;
+    }
+    
+    .btn {
+        flex: 1;
+        font-size: 0.8rem;
+        padding: var(--spacing-xs) var(--spacing-sm);
+        justify-content: center;
+    }
+    
+    .quote-actions {
+        gap: var(--spacing-xs);
+    }
+}
+
+/* Animation for quote transitions */
+.quote-text {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.quote-author {
+    animation: fadeInUp 0.6s ease-out 0.1s both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Loading state */
+.loading .quote-text {
+    opacity: 0.5;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}

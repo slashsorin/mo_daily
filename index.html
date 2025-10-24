@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mo'Daily - Daily motivational quotes to inspire and uplift your spirit">
+    <meta name="keywords" content="motivation, quotes, daily inspiration, positivity, wellness">
+    <title>Mo'Daily - Your Daily Dose of Motivation</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">Mo'Daily</h1>
+            <p class="tagline">One Mo' A Day Keeps The Blues Away</p>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="quote-section">
+            <div class="container">
+                <div class="quote-card">
+                    <div class="date-display">
+                        <span class="date-text" id="currentDate"></span>
+                    </div>
+                    <blockquote class="quote">
+                        <p class="quote-text" id="quoteText">Loading your daily motivation...</p>
+                        <cite class="quote-author" id="quoteAuthor">- Mo'Daily Team</cite>
+                    </blockquote>
+                    <div class="quote-actions">
+                        <button class="btn btn-secondary" id="shareBtn" aria-label="Share this quote">
+                            <span class="btn-icon">📤</span>
+                            Share
+                        </button>
+                        <button class="btn btn-secondary" id="rewindBtn" aria-label="Go to previous quote">
+                            <span class="btn-icon">↺</span>
+                            Rewind
+                        </button>
+                        <button class="btn btn-secondary" id="newQuoteBtn" aria-label="Get a new quote">
+                            <span class="btn-icon">🔄</span>
+                            New Quote
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="subscription-section">
+            <div class="container">
+                <div class="subscription-card">
+                    <h2 class="subscription-title">Never Miss Your Daily Mo'</h2>
+                    <p class="subscription-description">
+                        Get your daily dose of motivation delivered straight to your inbox. 
+                        Join thousands who start their day with inspiration.
+                    </p>
+                    <form class="subscription-form" id="subscriptionForm" name="newsletter" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
+                        <input type="hidden" name="form-name" value="newsletter" />
+                        <div style="display: none;">
+                            <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="visually-hidden">Email address</label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                placeholder="Enter your email address"
+                                required
+                                aria-describedby="email-help"
+                            >
+                            <small id="email-help" class="form-help">We respect your privacy. No spam, ever.</small>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            Subscribe to Mo'Daily
+                        </button>
+                    </form>
+                    <div class="subscription-success" id="subscriptionSuccess" style="display: none;">
+                        <h3>🎉 Welcome to Mo'Daily!</h3>
+                        <p>You're all set to receive daily motivation in your inbox.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features-section">
+            <div class="container">
+                <h2 class="features-title">Why Mo'Daily?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🌅</div>
+                        <h3>Daily Fresh Content</h3>
+                        <p>New motivational quotes delivered every day to keep you inspired and moving forward.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">❤️</div>
+                        <h3>Carefully Curated</h3>
+                        <p>Each quote is hand-picked to ensure it brings genuine value and positivity to your day.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h3>Anywhere, Anytime</h3>
+                        <p>Access your daily motivation on any device, whether you're at home, work, or on the go.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">
+                Made with ❤️ for those who need a little mo' motivation
+            </p>
+            <p class="footer-copyright">
+                &copy; 2024 Mo'Daily. Spreading positivity, one quote at a time.
+            </p>
+        </div>
+    </footer>
+
+    <script src="data/quotes.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+</html>
